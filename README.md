@@ -3,7 +3,7 @@
 DATA1030 midterm project, Brown University, Fall 2026.  
 Team: Jack Fei, Jason Uranta, and Baidy Mbaye.
 
-We study whether a NYC Department of Transportation (DOT) Street Condition service request will receive a recorded administrative closure within 48 hours of submission. The project uses request-level records created in 2025, collected programmatically from NYC Open Data. The midterm work covers data collection, cleaning, labeling, and exploratory analysis. Model training and evaluation are later steps.
+We study whether a NYC Department of Transportation (DOT) Street Condition service request will receive a recorded administrative closure within 48 hours of submission. The project uses request-level records created in 2025, collected  from NYC Open Data.
 
 The saved labeled dataset contains **70,322 rows and 38 columns**. The binary target `closed_48h` is 1 for closure within 48 hours inclusive and 0 for later closure or a qualifying unresolved request. There are **44,355 positive** and **25,967 negative** labels. The threshold is a team choice; it is not an established city service guarantee. Administrative closure should not be interpreted as confirmed repair.
 
