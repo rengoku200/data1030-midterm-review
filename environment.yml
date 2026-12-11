@@ -10,3 +10,4 @@ dependencies:
   - scikit-learn=1.5.2
   - requests=2.32.3
   - jupyterlab=4.2.5
+  - xgboost=3.2.0
