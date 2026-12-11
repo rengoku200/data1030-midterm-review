@@ -33,5 +33,11 @@ The revised implementation was checked by the AI tool against the saved raw JSON
 
 | Chat Transcript for understanding codebase and refining XGBoost – "https://chatgpt.com/share/6b1b2de8-3a90-83ea-89a3-ea8391d94013"
 
+## Shared model comparison and interpretation (`src/models.ipynb`)
 
+The following ChatGPT assistance is credited in the markdown cells of `src/models.ipynb`.
 
+- **Shared sampling methodology:** ChatGPT assisted with standardizing model comparison across logistic regression, random forest, SVM, and XGBoost. The shared setup uses the same seeded training samples, chronological August–October validation folds, coordinate-based prediction branches, and macro F1 for hyperparameter selection. [ChatGPT conversation](https://chatgpt.com/s/t_6b1714053ee48191b64f5a8427394dfa).
+- **Refitting the winning models for the test set:** ChatGPT assisted with implementing the final evaluation loop that refits each seed's validation-winning model using its selected hyperparameters and a sample of the development data, evaluates it on the November–December test set, compares it with the majority-class baseline, and reports the mean and standard deviation of test macro F1. [ChatGPT conversation](https://chatgpt.com/s/t_6b17335ad404819191a33226c40ab6a4).
+- **Permutation importance across all predictors:** ChatGPT assisted with restructuring the individual complaint-descriptor shuffle into a loop over all 14 predictors. Each feature is shuffled five times within the appropriate coordinate-availability groups, and the mean and standard deviation of the drop in test macro F1 are calculated using the fixed fitted XGBoost models. [ChatGPT conversation](https://chatgpt.com/s/t_6b177ad413fc8191b4540c267f4697e8).
+- **Global SHAP implementation:** ChatGPT provided code that retrieves XGBoost's SHAP contributions for test requests, retains the reference prediction for each coordinate branch, combines one-hot encoded contributions into the original predictors, and ranks features by their mean absolute SHAP values. [ChatGPT conversation](https://chatgpt.com/s/t_6b177b59a918819198321948ac1a2562).
